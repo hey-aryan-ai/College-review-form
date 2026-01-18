@@ -1,0 +1,786 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "TITN REVIEW",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Enter your name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enrollment number",
+              "placeholder": "Enter enrollment number ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Branch ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Course ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "College",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "TIT MAIN"
+                  },
+                  {
+                    "option": "TIT EXCELLENCE"
+                  },
+                  {
+                    "option": "TIT SCIENCE"
+                  },
+                  {
+                    "option": "TIT ADVANCE"
+                  },
+                  {}
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Passout Year",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Ratings",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  },
+                  {
+                    "option": "5"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Description",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -784,
+        -32
+      ],
+      "id": "1c5847ce-5c33-445b-a4ad-1e9486185ded",
+      "name": "On form submission",
+      "webhookId": "aa57a5f2-ff2f-4bf7-85c5-dae2f7716afa"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ",
+          "mode": "list",
+          "cachedResultName": "Untitled spreadsheet 1 ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name ": "={{ $json['Enter your name'] }}",
+            "Enrollment number": "={{ $json['Enrollment number'] }}",
+            "Course": "={{ $json['Course '] }}",
+            "College": "={{ $json.College }}",
+            "Passout Year": "={{ $json['Passout Year'] }}",
+            "Rating": "={{ $json.Ratings }}",
+            "Description": "={{ $json.Description }}",
+            "Branch": "={{ $json['Branch '] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Enrollment number",
+              "displayName": "Enrollment number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Branch",
+              "displayName": "Branch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Course",
+              "displayName": "Course",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "College",
+              "displayName": "College",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Passout Year",
+              "displayName": "Passout Year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -560,
+        -32
+      ],
+      "id": "b349bf35-a87a-49a8-92b1-0d822a3eb0c6",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nBl4yMHMyPSY8QMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "POSITIVE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ad32a0c4-1e4a-44e9-8557-ea6a64e1b046"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Positive"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5e18ed02-aa25-466a-86aa-010b5c983f7a",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "NEGATIVE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Negative"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "72890be7-7934-452e-b09d-e36e93724aa1",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "IMPROVEMENT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Improvement"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        -48
+      ],
+      "id": "7765c884-3afe-4e16-9262-6cc2e99db915",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ",
+          "mode": "list",
+          "cachedResultName": "Untitled spreadsheet 1 ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 143471684,
+          "mode": "list",
+          "cachedResultName": "Posetive",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit#gid=143471684"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Description": "={{ $('AI Agent').item.json.output }}",
+            "Name ": "={{ $('Append row in sheet').item.json['Name '] }}",
+            "Enrollment number": "={{ $('Append row in sheet').item.json['Enrollment number'] }}",
+            "Branch": "={{ $('Append row in sheet').item.json.Course }}",
+            "Course": "={{ $('Append row in sheet').item.json.College }}",
+            "College": "={{ $('Append row in sheet').item.json.College }}",
+            "Passout Year": "={{ $('Append row in sheet').item.json['Passout Year'] }}",
+            "Rating": "={{ $('Append row in sheet').item.json.Rating }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Enrollment number",
+              "displayName": "Enrollment number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Branch",
+              "displayName": "Branch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Course",
+              "displayName": "Course",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "College",
+              "displayName": "College",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Passout Year",
+              "displayName": "Passout Year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        -224
+      ],
+      "id": "2ad70221-458c-4195-9ec5-6dfa59da2c6b",
+      "name": "Posetive review",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nBl4yMHMyPSY8QMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ",
+          "mode": "list",
+          "cachedResultName": "Untitled spreadsheet 1 ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1308086906,
+          "mode": "list",
+          "cachedResultName": "Negative",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit#gid=1308086906"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Description": "={{ $('AI Agent').item.json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Enrollment number",
+              "displayName": "Enrollment number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Branch",
+              "displayName": "Branch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Course",
+              "displayName": "Course",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "College",
+              "displayName": "College",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Passout Year",
+              "displayName": "Passout Year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        -32
+      ],
+      "id": "3c28507f-acf0-446f-a9df-16a69084a80e",
+      "name": "Negative review",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nBl4yMHMyPSY8QMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ",
+          "mode": "list",
+          "cachedResultName": "Untitled spreadsheet 1 ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 346235953,
+          "mode": "list",
+          "cachedResultName": "Improvment",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit#gid=346235953"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Description": "={{ $('AI Agent').item.json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Enrollment number",
+              "displayName": "Enrollment number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Branch",
+              "displayName": "Branch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Course",
+              "displayName": "Course",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "College",
+              "displayName": "College",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Passout Year",
+              "displayName": "Passout Year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        160
+      ],
+      "id": "be5d6107-1828-423e-8478-0f62f2b5abdf",
+      "name": "Improvment review",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nBl4yMHMyPSY8QMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze the following customer review and classify it into exactly ONE category:\n\nPOSITIVE - praise, satisfaction, happiness, appreciation\nNEGATIVE - complaints, problems, dissatisfaction, anger\nIMPROVEMENT - suggestions, feature requests, feedback for betterment\n\nRules:\n- Choose only one category\n- Output ONLY one word: POSITIVE, NEGATIVE, or IMPROVEMENT\n- Do not provide explanations\n\nCustomer Review: {{ $json.Description }}",
+        "options": {
+          "systemMessage": "You are an AI review analysis agent.\n\nYour task is to classify customer reviews into exactly one category:\n1. POSITIVE – praise, satisfaction, happiness, appreciation\n2. NEGATIVE – complaints, problems, dissatisfaction, anger\n3. IMPROVEMENT – suggestions, feature requests, feedback for betterment\n\nYou must respond with ONLY one word from: POSITIVE, NEGATIVE, IMPROVEMENT\n\nDo not explain your reasoning or add any other text."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -336,
+        -32
+      ],
+      "id": "459fca67-7839-4992-8bde-58081f5de1cd",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -264,
+        192
+      ],
+      "id": "fc5e0a16-7cb9-486b-bed4-a997e23decf5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Q29VmrZsS5A4bOU7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Posetive review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Negative review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Improvment review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "dc827f0d-e2c2-4d30-a00e-0d7d26a62402",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9661ec336e8a10d00a095a163f0f7424c2086bab67eddfef4312ea628e6f7743"
+  },
+  "id": "cJQ65dGOMHCffsMzprkq5",
+  "tags": []
+}
