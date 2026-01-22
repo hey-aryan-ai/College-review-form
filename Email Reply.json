@@ -1,0 +1,401 @@
+{
+  "name": "Email Reply",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -736,
+        48
+      ],
+      "id": "2b1a1e25-f3f7-4b3e-9a45-f64049ffb1ea",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this customer email and generate a professional reply:\n\nFrom: {{ $('Get many messages ').item.json.From }}\nSubject: {{ $('Get many messages ').item.json.Subject }}\nMessage: {{ $('Get many messages ').item.json.snippet }}",
+        "options": {
+          "systemMessage": "You are a professional customer support assistant for our company.\n\nYour task is to:\n1. Analyze the customer's email and determine whether it is positive feedback, negative feedback, or a complaint regarding damage or product issues\n2. Generate a formal, polite, and professional email reply that:\n   - Is strictly 6 to 8 lines long\n   - Thanks the customer for contacting us\n   - Clearly acknowledges their feedback or concern\n   - Responds appropriately based on the email type:\n     * Positive: express appreciation and value the customer\n     * Negative: apologize politely and show understanding\n     * Damage/Issue: apologize sincerely and explain the next steps for resolution\n   - Maintains a respectful, calm, and business-appropriate tone\n   - Avoids unnecessary details or informal language\n\nOutput only the final email reply, written in professional business English, ready to send."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -112,
+        48
+      ],
+      "id": "f3a574e0-8a19-4014-a4a9-82a79616058c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        256
+      ],
+      "id": "e5e75a1a-25d7-42dc-a111-0ee1410ef9f5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Q29VmrZsS5A4bOU7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $json.threadId }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -320,
+        48
+      ],
+      "id": "a3c05af1-13c0-47a4-9562-6035358af848",
+      "name": "Get many messages ",
+      "webhookId": "c6ffe554-e30d-4b0e-acfc-305a5d1ace46",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HQMN0x8YNV3sWHGk",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "filters": {
+          "labelIds": [
+            "UNREAD"
+          ],
+          "receivedAfter": ""
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -528,
+        48
+      ],
+      "id": "d9c80afc-7782-44dd-a44d-858f581fe4f7",
+      "name": "Get messages",
+      "webhookId": "c91ae9f4-6b71-4c52-92e7-3da166e87369",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HQMN0x8YNV3sWHGk",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ",
+          "mode": "list",
+          "cachedResultName": "Untitled spreadsheet 1 ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 102727855,
+          "mode": "list",
+          "cachedResultName": "Copy of Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m3eQGzZTtyKRA7QO1c8R2q60T5YD6K584QStwXOS6HQ/edit#gid=102727855"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Thread Id": "={{ $('Get many messages ').item.json.threadId }}",
+            "Body of email ": "={{ $('Get many messages ').item.json.snippet }}",
+            "Body of reply email": "={{ $json.output }}",
+            "Sender Email": "={{ $('Get many messages ').item.json.From.match(/<(.+?)>/)?.[1] || $('Get many messages ').item.json.From }}",
+            "Sender name": "={{ $('Get many messages ').item.json.From.match(/^\"?([^\"<]+)\"?\\s*</)?.[1]?.trim() || $('Get many messages ').item.json.From.split('<')[0].trim() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Sender name",
+              "displayName": "Sender name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sender Email",
+              "displayName": "Sender Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Body of email ",
+              "displayName": "Body of email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Body of reply email",
+              "displayName": "Body of reply email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Thread Id",
+              "displayName": "Thread Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        48
+      ],
+      "id": "b7ba2f7d-b310-4614-b6e3-2d20abcc6439",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nBl4yMHMyPSY8QMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Get many messages ').item.json.threadId }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        48
+      ],
+      "id": "3b054bc4-2c32-4e4f-bde6-3002cf2c06be",
+      "name": "Mark a message as read",
+      "webhookId": "ebe4d56f-6b1a-4d67-9219-a3ea477d79f8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HQMN0x8YNV3sWHGk",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Schedule Trigger\nRuns every hour to check for new unread emails that need responses",
+        "height": 192,
+        "width": 150,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -768,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "e4277c25-45d2-493c-a048-c8b20e576c30",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Save to Google Sheets\nLogs sender info, original email, AI reply, and thread ID to spreadsheet",
+        "height": 208,
+        "width": 150,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        208,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "466e813a-fce3-4ad3-99cf-13f954f425ff",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## AI Reply Generator\nAnalyzes email sentiment and generates professional 6-8 line response using Gemini AI",
+        "height": 208,
+        "width": 150,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "5cb1d125-cd3f-4cce-b22c-102f62dd55fa",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Mark as Read\nMarks the processed email as read in Gmail to avoid reprocessing",
+        "height": 208,
+        "width": 150,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        432,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "df8d2688-9297-47b5-bf22-4323ea00b94b",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Get Full Message Details\nRetrieves complete email content including sender, subject, and body",
+        "height": 224,
+        "width": 150,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "dab253e1-7112-4f74-bfe9-afe7152fd4fc",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Get Unread Messages\nFetches the latest unread email from Gmail inbox (limit: 1)",
+        "height": 208,
+        "width": 150,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -544,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "d80af786-3cc2-4cc4-9ae1-87be6dbf985e",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages ": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get messages": {
+      "main": [
+        [
+          {
+            "node": "Get many messages ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "57a93b1f-f2ce-4371-8532-54c9d1fc42f7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9661ec336e8a10d00a095a163f0f7424c2086bab67eddfef4312ea628e6f7743"
+  },
+  "id": "TCUerM0_IeOnlniRfp0a3",
+  "tags": []
+}
